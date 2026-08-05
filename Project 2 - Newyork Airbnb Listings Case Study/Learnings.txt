@@ -1,0 +1,52 @@
+How to Handle missing values in Time Series Dataset:
+1) Keep as it is
+2) Fill with 9998-12-31 date and create column is_date_flagged , and when you have to do calculate exclude all dates where is_date_flagged is true
+
+
+NaT = missing datetime value.
+pd.to_datetime() => converts strings to datetime.
+Timestamp = one datetime value in Pandas.
+datetime64[...] = datatype for an entire datetime column.
+Naive datetime = no timezone.
+Aware datetime = has timezone (e.g., UTC).
+Always compare a datetime column with a Timestamp, not a string.
+datetime64[ns] cannot store dates beyond 2262-04-11.
+
+
+How to handle missing Values:
+Most commonly used in real-world data analysis:
+
+Fill with median — most common for numeric columns, especially with outliers (which is almost always true in real data)
+Fill with mode — most common for categorical columns
+Fill with 0 — very common when missing genuinely means "none/zero," like your reviews_per_month case
+Drop rows — common only when missing % is very small (under ~5%) and dropping won't bias the dataset
+Flag and fill — common in serious/production analysis, because "was this missing" is often itself a useful signal for a model or business insight
+
+Used, but less frequently:
+
+Drop the column — used when a column is mostly empty (70-80%+) or not important to the analysis
+Forward fill / backward fill — used specifically for time-series data (stock prices, sensor readings, sales over days) — rare outside that context
+Fill with mean — used less than median in real practice, because real-world numeric data is almost always skewed by outliers, and mean gets distorted easily
+
+Rarely used outside specialized cases:
+
+Interpolation — mostly seen in time-series/scientific data, rare in typical business datasets
+Predictive imputation (ML-based) — used in serious ML pipelines or when missingness is critical to get right (like healthcare data), but overkill for most everyday analysis — adds complexity most projects don't need
+Fill with placeholder like "Unknown" — used sometimes for categorical data, but many analysts prefer mode or a flag column instead
+
+
+Howto handle Outliers : 
+Capping and Dropping
+two methods
+1.Z score and IQR
+
+How to interpret KDE Plot:
+- what is density => how data is concentrated around that values
+- more data large curve 
+- small data small curve
+- y axis represnt tora area inde kde plot = 1
+- histogram represent count while kde represent density
+
+- what that black line indiacte on var chart
+📏 Short black line = Values are close together (less variation).
+📏 Long black line = Values are spread out (more variation).
